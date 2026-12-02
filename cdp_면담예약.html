@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<!-- 2026 경력개발 면담 — 시간 신청 v1 -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>경력개발 면담 시간 신청</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+:root{
+  --paper:#EEF0F3; --card:#FFFFFF; --ink:#15202E; --body:#36414F; --mute:#78838F;
+  --rule:#D5DBE2; --rule2:#E7EBEF;
+  --l1:#0052A4; --l4:#00A5DE; --l3:#EF7C1C; --stop:#8A94A1; --req:#C8102E;
+  --l1-w:#E6EEF6; --l4-w:#E3F4FB; --l3-w:#FCEFE2;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px}
+body{background:var(--paper);color:var(--body);
+  font-family:Pretendard,'Pretendard Variable','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:.875rem;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:60px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+
+.hdr{background:var(--ink);color:#fff;padding:26px 20px 22px}
+.hdr .in{max-width:940px;margin:0 auto}
+.hdr h1{font-family:'Gowun Batang',Batang,serif;font-size:1.5rem;font-weight:700;letter-spacing:-.01em}
+.hdr p{font-size:.8rem;color:#A8B4C2;margin-top:5px}
+.wrap{max-width:940px;margin:0 auto;padding:20px}
+
+.card{background:var(--card);border:1px solid var(--rule);margin-bottom:14px}
+.card>h2{font-family:'Gowun Batang',Batang,serif;font-size:1.02rem;font-weight:700;color:var(--ink);
+  padding:13px 16px;border-bottom:1px solid var(--rule);display:flex;align-items:baseline;gap:9px}
+.card>h2 span{font-family:Pretendard,sans-serif;font-size:.74rem;font-weight:600;color:var(--mute)}
+.cbody{padding:16px}
+
+.note{border-left:3px solid var(--l1);background:var(--l1-w);padding:11px 14px;
+  font-size:.8rem;line-height:1.65;color:var(--body);margin-bottom:15px}
+.note b{color:var(--ink);font-weight:700}
+.note.warn{border-left-color:var(--l3);background:var(--l3-w)}
+.note.stop{border-left-color:var(--req);background:#FBECEE}
+
+.idrow{display:flex;gap:9px;flex-wrap:wrap;align-items:flex-end}
+.idrow label{flex:1;min-width:140px;font-size:.74rem;font-weight:700;color:var(--mute)}
+.idrow input{display:block;width:100%;margin-top:5px;font-size:16px;background:var(--card);
+  border:1px solid var(--rule);border-radius:2px;padding:9px 11px;color:var(--ink)}
+.idrow input:focus{outline:none;border-color:var(--l1)}
+.idrow button{font-size:.84rem;font-weight:700;padding:10px 20px;border-radius:2px;
+  background:var(--l1);color:#fff;border:1px solid var(--l1)}
+.idrow button:hover{background:#00418a}
+.idrow button:disabled{background:var(--mute);border-color:var(--mute);cursor:default}
+.msg{font-size:.79rem;margin-top:11px;line-height:1.6}
+.msg.err{color:var(--req);font-weight:700}
+.msg.ok{color:var(--l1);font-weight:700}
+
+.mine{border:1px solid var(--l1);background:var(--l1-w);padding:13px 15px;margin-bottom:15px}
+.mine .lb{font-size:.72rem;font-weight:800;color:var(--l1);letter-spacing:.04em}
+.mine .v{font-family:'Gowun Batang',Batang,serif;font-size:1.3rem;font-weight:700;color:var(--ink);margin-top:3px}
+.mine .act{margin-top:9px;display:flex;gap:7px;flex-wrap:wrap}
+.mine .act button{font-size:.76rem;font-weight:700;padding:6px 13px;border-radius:2px;
+  border:1px solid var(--rule);background:var(--card);color:var(--body)}
+.mine .act button:hover{border-color:var(--l1);color:var(--l1)}
+.mine .act button.del:hover{border-color:var(--req);color:var(--req)}
+
+.day{margin-bottom:16px}
+.day h3{font-size:.84rem;font-weight:800;color:var(--ink);margin-bottom:8px;
+  padding-bottom:6px;border-bottom:1px solid var(--rule2);display:flex;align-items:baseline;gap:8px}
+.day h3 em{font-style:normal;font-size:.72rem;font-weight:600;color:var(--mute);margin-left:auto}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:7px}
+.slot{border:1px solid var(--rule);background:var(--card);border-radius:2px;padding:9px 6px;
+  text-align:center;line-height:1.35;transition:border-color .12s,background .12s}
+.slot b{display:block;font-size:.84rem;font-weight:700;color:var(--ink)}
+.slot span{display:block;font-size:.69rem;color:var(--mute);margin-top:2px}
+.slot:not(:disabled):hover{border-color:var(--l1);background:var(--l1-w)}
+.slot:disabled{cursor:default;background:#F4F6F8;border-style:dashed}
+.slot:disabled b{color:var(--mute);font-weight:600}
+.slot.on{border-color:var(--l1);border-width:2px;background:var(--l1-w);padding:8px 5px}
+.slot.on b{color:var(--l1)}
+.slot.on span{color:var(--l1);font-weight:700}
+
+.legend{display:flex;gap:7px 16px;flex-wrap:wrap;font-size:.73rem;color:var(--mute);
+  border:1px solid var(--rule2);background:#FBFCFD;padding:9px 13px;margin-bottom:14px}
+.legend i{display:inline-block;width:11px;height:11px;border:1px solid var(--rule);
+  border-radius:2px;vertical-align:-1px;margin-right:5px}
+.legend i.f{background:#F4F6F8;border-style:dashed}
+.legend i.m{background:var(--l1-w);border-color:var(--l1);border-width:2px}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(14px);
+  background:var(--ink);color:#fff;font-size:.8rem;font-weight:600;padding:11px 20px;border-radius:2px;
+  opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:20;max-width:92vw}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:var(--req)}
+
+.foot{font-size:.74rem;color:var(--mute);line-height:1.7;padding:0 4px}
+.hide{display:none}
+@media (max-width:620px){
+  .hdr{padding:20px 15px 18px} .hdr h1{font-size:1.24rem}
+  .wrap{padding:15px} .cbody{padding:13px}
+  .slots{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+  .idrow button{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr"><div class="in">
+  <h1>경력개발 면담 시간 신청</h1>
+  <p>2026년 개인경력개발계획서 · 인사팀</p>
+</div></header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>본인 확인</h2>
+    <div class="cbody">
+      <div class="note">
+        누구의 시간인지 인사팀이 알 수 있도록 <b>사번과 성명</b>을 적어 주세요.<br>
+        <b>다른 분이 언제 신청했는지는 누구에게도 보이지 않습니다.</b> 이 화면에는 남은 자리 수만 표시됩니다.
+      </div>
+      <div class="idrow">
+        <label>사번<input id="empno" type="text" placeholder="예: FT0000" autocomplete="off" inputmode="latin"></label>
+        <label>성명<input id="name" type="text" placeholder="홍길동" autocomplete="off"></label>
+        <button id="go" type="button">시간표 보기</button>
+      </div>
+      <div class="msg" id="idmsg"></div>
+    </div>
+  </div>
+
+  <div class="card hide" id="bookCard">
+    <h2>면담 시간 고르기<span id="who"></span></h2>
+    <div class="cbody">
+      <div id="mineBox"></div>
+      <div class="legend">
+        <span><i></i>신청 가능</span>
+        <span><i class="f"></i>마감</span>
+        <span><i class="m"></i>내가 신청한 시간</span>
+        <span style="margin-left:auto">한 번에 한 시간만 신청할 수 있고, 언제든 바꾸거나 취소할 수 있습니다.</span>
+      </div>
+      <div id="grid"></div>
+    </div>
+  </div>
+
+  <p class="foot" id="foot">
+    면담은 20분 내외로 진행되며, 적어주신 계획서를 함께 보면서 이야기합니다.<br>
+    신청한 시간은 이 화면에서 언제든 바꾸거나 취소할 수 있습니다. 그 밖의 문의는 인사팀으로 연락해 주세요.
+  </p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ENDPOINT='https://script.google.com/macros/s/AKfycbzxoQUTRMy1wJEZlu1MHZDLWReRblWeLjLTXT7tj8s_XMMDe8Ba3WjYwEovtZCswDdgjQ/exec';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ME={empno:'',name:''}, SLOTS=[], MINE=null, BUSY=false;
+
+let tt=null;
+function toast(m,k){
+  const e=$('toast'); e.textContent=m; e.className='toast on'+(k==='err'?' err':'');
+  clearTimeout(tt); tt=setTimeout(()=>e.className='toast',2600);
+}
+function msg(t,k){ const e=$('idmsg'); e.textContent=t||''; e.className='msg'+(k?' '+k:''); }
+
+/* 사번은 대문자로 자동 정리 */
+$('empno').addEventListener('input',function(){
+  const v=this.value.toUpperCase().replace(/\s+/g,'');
+  if(this.value!==v){ const p=this.selectionStart; this.value=v; try{this.setSelectionRange(p,p);}catch(_){} }
+});
+['empno','name'].forEach(id=>$(id).addEventListener('keydown',e=>{ if(e.key==='Enter') check(); }));
+$('go').addEventListener('click',check);
+
+function get(params){
+  const u=ENDPOINT+'?'+Object.keys(params).map(k=>k+'='+encodeURIComponent(params[k])).join('&');
+  return fetch(u).then(r=>r.json());
+}
+function post(body){
+  return fetch(ENDPOINT,{method:'POST',body:JSON.stringify(body)}).then(r=>r.json());
+}
+
+function check(){
+  const empno=$('empno').value.trim().toUpperCase(), name=$('name').value.trim();
+  if(!empno){ msg('사번을 입력해 주세요.','err'); $('empno').focus(); return; }
+  if(!name){ msg('성명을 입력해 주세요.','err'); $('name').focus(); return; }
+  $('go').disabled=true; msg('시간표를 불러오는 중입니다…');
+  get({slots:1, empno})
+    .then(res=>{
+      if(res.result!=='success' || res.slots===undefined){
+        msg('시간표를 불러오지 못했습니다. 잠시 후 다시 시도하시고, 계속 안 되면 인사팀으로 알려주세요.','err');
+        return;
+      }
+      ME={empno,name}; SLOTS=res.slots||[]; MINE=res.mine||null;
+      msg('');
+      $('who').textContent=name+' 님';
+      $('bookCard').classList.remove('hide');
+      render();
+      $('bookCard').scrollIntoView({behavior:'smooth',block:'start'});
+    })
+    .catch(()=>msg('연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.','err'))
+    .then(()=>{ $('go').disabled=false; });
+}
+
+const WD=['일','월','화','수','목','금','토'];
+function dayLabel(d){
+  const p=String(d).split('-');
+  if(p.length!==3) return d;
+  const dt=new Date(+p[0],+p[1]-1,+p[2]);
+  return (+p[1])+'월 '+(+p[2])+'일 ('+WD[dt.getDay()]+')';
+}
+function slotOf(id){ return SLOTS.find(s=>s.id===id)||null; }
+function slotText(s){ return s ? dayLabel(s.date)+' '+s.start+'~'+s.end : ''; }
+
+function render(){
+  /* 내 예약 */
+  const m=slotOf(MINE);
+  $('mineBox').innerHTML = m
+    ? '<div class="mine"><div class="lb">신청한 시간</div><div class="v">'+esc(slotText(m))+'</div>'
+      + '<div class="act"><button type="button" onclick="pick(\'\')" class="del">신청 취소</button>'
+      + '<span style="font-size:.75rem;color:var(--mute);align-self:center">다른 시간을 누르면 그 시간으로 바뀝니다.</span></div></div>'
+    : '<div class="note warn">아직 신청한 시간이 없습니다. 아래에서 <b>가능한 시간을 하나</b> 골라 주세요.</div>';
+
+  /* 날짜별 */
+  const days=[];
+  SLOTS.forEach(s=>{ if(days.indexOf(s.date)<0) days.push(s.date); });
+  days.sort();
+  if(!days.length){ $('grid').innerHTML='<div class="note warn">아직 열린 시간이 없습니다. 면담 일정을 조율하는 중이며, 시간표가 열리면 이 화면에 표시됩니다.</div>'; return; }
+
+  $('grid').innerHTML=days.map(d=>{
+    const list=SLOTS.filter(s=>s.date===d)
+      .sort((a,b)=>a.start.localeCompare(b.start));
+    const free=list.filter(s=>s.taken<s.cap || s.id===MINE).length;
+    return '<div class="day"><h3>'+esc(dayLabel(d))
+      + '<em>'+(free?'신청 가능 '+free+'칸':'모두 마감')+'</em></h3><div class="slots">'
+      + list.map(s=>{
+          const mineHere=(s.id===MINE);
+          const left=Math.max(0,s.cap-s.taken);
+          const full=!mineHere && left<=0;
+          return '<button type="button" class="slot'+(mineHere?' on':'')+'"'
+            + (full?' disabled':'')
+            + ' onclick="pick(\''+esc(s.id).replace(/'/g,"\\'")+'\')">'
+            + '<b>'+esc(s.start)+'</b>'
+            + '<span>'+(mineHere?'내 시간':(full?'마감':(s.cap>1?'남은 자리 '+left:'신청 가능')))+'</span>'
+            + '</button>';
+        }).join('')
+      + '</div></div>';
+  }).join('');
+}
+
+function pick(id){
+  if(BUSY) return;
+  const cur=slotOf(MINE), next=id?slotOf(id):null;
+  if(id && MINE===id){ toast('이미 신청한 시간입니다'); return; }
+  if(!id && !MINE) return;
+  const q = !id ? '신청을 취소할까요?'
+          : (cur ? '신청 시간을 바꿀까요?\n\n' + slotText(cur) + '\n  ↓\n' + slotText(next)
+                 : slotText(next) + '\n이 시간으로 신청할까요?');
+  if(!confirm(q)) return;
+
+  BUSY=true;
+  document.querySelectorAll('.slot').forEach(b=>b.disabled=true);
+  post({action:'book', empno:ME.empno, name:ME.name, slotId:id})
+    .then(res=>{
+      if(res.result!=='success'){
+        toast(res.message||'신청하지 못했습니다','err');
+        return get({slots:1, empno:ME.empno}).then(r=>{
+          if(r.result==='success'){ SLOTS=r.slots||[]; MINE=r.mine||null; }
+        });
+      }
+      MINE=res.mine||null;
+      /* 남은 자리 수를 다시 받아 온다 */
+      return get({slots:1, empno:ME.empno}).then(r=>{
+        if(r.result==='success'){ SLOTS=r.slots||[]; MINE=r.mine||null; }
+        toast(MINE?'신청했습니다 · '+slotText(slotOf(MINE)):'신청을 취소했습니다');
+      });
+    })
+    .catch(()=>toast('연결하지 못했습니다. 다시 시도해 주세요.','err'))
+    .then(()=>{ BUSY=false; render(); });
+}
+</script>
+</body>
+</html>
